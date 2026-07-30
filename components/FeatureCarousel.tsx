@@ -45,7 +45,7 @@ export function FeatureCarousel() {
   const trackRef = useRef<HTMLDivElement>(null);
   const strideRef = useRef(0);
   const setWidthRef = useRef(0);
-  const indexRef = useRef(slides.length); // start in middle copy
+  const indexRef = useRef<number>(slides.length); // start in middle copy
   const animatingRef = useRef(false);
   const dragRef = useRef<{
     active: boolean;
@@ -55,7 +55,7 @@ export function FeatureCarousel() {
     moved: boolean;
   }>({ active: false, startX: 0, origin: 0, lastX: 0, moved: false });
 
-  const [index, setIndex] = useState(slides.length);
+  const [index, setIndex] = useState<number>(slides.length);
   const [animate, setAnimate] = useState(false);
   const [stride, setStride] = useState(0);
 
@@ -93,7 +93,7 @@ export function FeatureCarousel() {
   const wrapIndex = useCallback((value: number) => {
     const setWidth = setWidthRef.current;
     const stridePx = strideRef.current;
-    if (!setWidth || !stridePx) return value;
+    if (!setWidth || !stridePx) return { next: value, jumped: false };
 
     let next = value;
     // Keep logical index inside the middle copy after animation
