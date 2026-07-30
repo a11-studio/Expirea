@@ -13,6 +13,6 @@ export const site = {
 export function appStoreUrl(): string {
   return (
     process.env.NEXT_PUBLIC_APP_STORE_URL?.trim() ||
-    "https://apps.apple.com/app/expirea"
+    "https://apps.apple.com/app/id6778392067"
   );
 }

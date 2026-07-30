@@ -18,14 +18,16 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## App Store link
 
-Set the live App Store URL when available:
+Default CTA points to:
+
+`https://apps.apple.com/app/id6778392067`
+
+Override anytime with:
 
 ```bash
-# .env.local
-NEXT_PUBLIC_APP_STORE_URL=https://apps.apple.com/app/idXXXXXXXX
+# .env.local or Vercel env
+NEXT_PUBLIC_APP_STORE_URL=https://apps.apple.com/app/id6778392067
 ```
-
-Without this env var, the CTA falls back to a placeholder App Store path.
 
 ## Deploy
 
