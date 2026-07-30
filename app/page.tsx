@@ -1,65 +1,196 @@
 import Image from "next/image";
+import Link from "next/link";
+import { AppStoreButton } from "@/components/AppStoreButton";
+import { FeatureCarousel } from "@/components/FeatureCarousel";
+import { Reveal } from "@/components/Reveal";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 
-export default function Home() {
+const steps = [
+  {
+    title: "Scan food effortlessly",
+    body: "Point your camera at any product label or barcode. Expirea reads the name for you.",
+  },
+  {
+    title: "Capture the expiry",
+    body: "We’ll detect and save the expiry date automatically — no spreadsheets, no typing.",
+  },
+  {
+    title: "Everything in one place",
+    body: "Get reminders, browse recipes from your pantry, and keep food fresh for longer.",
+  },
+] as const;
+
+const reasons = [
+  {
+    title: "Local inventory",
+    body: "Your fridge, freezer, and pantry stay on your iPhone — organized by what expires next.",
+  },
+  {
+    title: "Smart reminders",
+    body: "Local notifications before food goes bad, so you use it while it’s still good.",
+  },
+  {
+    title: "Recipes from what’s left",
+    body: "Expirea Pro suggests ideas from food already in your kitchen.",
+  },
+  {
+    title: "Privacy-first",
+    body: "No account required. Product photos stay on your device. We don’t sell your data.",
+  },
+] as const;
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <>
+      <div className="bg-food-atmosphere flex flex-1 flex-col">
+        <SiteHeader />
+
+        <main>
+          <section className="relative mx-auto grid w-full max-w-6xl px-5 pt-14 sm:px-8 sm:pt-20 lg:grid-cols-2 lg:items-end lg:gap-10 lg:px-8 lg:pt-24 lg:pb-0">
+            <div className="relative z-10 max-w-xl pb-16 pt-2 sm:pb-24 lg:pb-28 lg:pt-8">
+              <h1 className="animate-fade-up font-rounded text-4xl font-semibold leading-[1.08] tracking-[-0.04em] text-brown sm:text-5xl md:text-[3.5rem] md:leading-[1.05]">
+                Never wonder what’s
+                <br />
+                about to expire again.
+              </h1>
+              <p
+                className="animate-fade-up mt-6 max-w-md text-base leading-relaxed text-brown-muted sm:mt-8 sm:text-lg"
+                style={{ animationDelay: "120ms" }}
+              >
+                Scan groceries, track expiry dates, and get reminders before food
+                goes to waste.
+              </p>
+              <div
+                className="animate-fade-up mt-10 flex flex-wrap items-center gap-5 sm:mt-12"
+                style={{ animationDelay: "220ms" }}
+              >
+                <AppStoreButton />
+                <Link
+                  href="/privacy"
+                  className="text-sm font-medium text-brown-muted underline-offset-4 transition-colors hover:text-brown hover:underline"
+                >
+                  Privacy Policy
+                </Link>
+              </div>
+            </div>
+
+            <div
+              className="animate-fade-up relative mx-auto w-full max-w-[520px] self-end lg:mx-0 lg:max-w-none lg:justify-self-end"
+              style={{ animationDelay: "200ms" }}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+              <Image
+                src="/OnboardingHero.svg"
+                alt="Expirea — scan groceries and track expiry dates"
+                width={720}
+                height={636}
+                priority
+                className="block h-auto w-full"
+                sizes="(max-width: 1024px) 520px, 640px"
+              />
+            </div>
+          </section>
+
+          <section className="bg-surface-white">
+            <div className="mx-auto w-full max-w-6xl px-5 py-28 sm:px-8 sm:py-36">
+              <Reveal>
+                <h2 className="font-rounded text-3xl font-semibold tracking-[-0.03em] text-brown sm:text-4xl">
+                  How it works
+                </h2>
+                <p className="mt-4 max-w-lg text-brown-muted">
+                  Three seconds when you get home from the store — then Expirea
+                  remembers for you.
+                </p>
+              </Reveal>
+
+              <ol className="mt-20 grid gap-16 sm:grid-cols-3 sm:gap-12">
+                {steps.map((step, index) => (
+                  <Reveal key={step.title} delayMs={index * 90}>
+                    <li>
+                      <p className="font-rounded text-5xl font-semibold tracking-[-0.04em] text-pattern">
+                        {String(index + 1).padStart(2, "0")}
+                      </p>
+                      <h3 className="mt-5 text-xl font-semibold tracking-[-0.02em] text-brown">
+                        {step.title}
+                      </h3>
+                      <p className="mt-3 text-[15px] leading-relaxed text-brown-muted">
+                        {step.body}
+                      </p>
+                    </li>
+                  </Reveal>
+                ))}
+              </ol>
+            </div>
+          </section>
+
+          <section className="bg-surface">
+            <div className="mx-auto w-full max-w-6xl px-5 py-28 sm:px-8 sm:py-36">
+              <Reveal>
+                <div className="max-w-2xl">
+                  <h2 className="font-rounded text-3xl font-semibold tracking-[-0.03em] text-brown sm:text-4xl">
+                    Features at a glance
+                  </h2>
+                  <p className="mt-4 text-brown-muted">
+                    Scan, track, cook, and get reminded — the same story we tell
+                    on the App Store.
+                  </p>
+                </div>
+              </Reveal>
+
+              <div className="mt-16 sm:mt-20">
+                <Reveal>
+                  <FeatureCarousel />
+                </Reveal>
+              </div>
+            </div>
+          </section>
+
+          <section className="mx-auto w-full max-w-6xl px-5 py-28 sm:px-8 sm:py-36">
+            <Reveal>
+              <h2 className="font-rounded text-3xl font-semibold tracking-[-0.03em] text-brown sm:text-4xl">
+                Why Expirea
+              </h2>
+              <p className="mt-4 max-w-lg text-brown-muted">
+                Built for busy kitchens that want less waste — without another
+                cloud account.
+              </p>
+            </Reveal>
+
+            <div className="mt-20 divide-y divide-brown/10 border-y border-brown/10">
+              {reasons.map((reason, index) => (
+                <Reveal key={reason.title} delayMs={index * 60}>
+                  <div className="grid gap-4 py-10 sm:grid-cols-[minmax(0,0.4fr)_minmax(0,0.6fr)] sm:gap-12 sm:py-12">
+                    <h3 className="text-lg font-semibold tracking-[-0.02em] text-brown">
+                      {reason.title}
+                    </h3>
+                    <p className="text-[15px] leading-relaxed text-brown-muted">
+                      {reason.body}
+                    </p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </section>
+
+          <section className="bg-surface-white">
+            <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-8 px-5 py-28 sm:px-8 sm:py-36">
+              <Reveal>
+                <h2 className="font-rounded text-3xl font-semibold tracking-[-0.03em] text-brown sm:text-4xl">
+                  Start wasting less today
+                </h2>
+                <p className="mt-4 max-w-md text-brown-muted">
+                  Free to start with 20 product adds. Unlock Expirea Pro for
+                  unlimited scans and pantry recipes.
+                </p>
+              </Reveal>
+              <Reveal delayMs={100}>
+                <AppStoreButton />
+              </Reveal>
+            </div>
+          </section>
+        </main>
+      </div>
+      <SiteFooter />
+    </>
   );
 }

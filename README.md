@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Expirea website
 
-## Getting Started
+Promo landing page and Privacy Policy for **Expirea** (App Store product name).
 
-First, run the development server:
+- Site: https://expirea.martinmroc.design  
+- Privacy (App Store Connect URL): https://expirea.martinmroc.design/privacy  
+- Terms of Use (required for subscriptions): https://expirea.martinmroc.design/terms  
+
+## Develop
 
 ```bash
+cd website
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## App Store link
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Set the live App Store URL when available:
 
-## Learn More
+```bash
+# .env.local
+NEXT_PUBLIC_APP_STORE_URL=https://apps.apple.com/app/idXXXXXXXX
+```
 
-To learn more about Next.js, take a look at the following resources:
+Without this env var, the CTA falls back to a placeholder App Store path.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Deploy the `website/` folder to Vercel and attach the domain `expirea.martinmroc.design`. Point App Store Connect → App Privacy → Privacy Policy URL to `/privacy`.
 
-## Deploy on Vercel
+## Design notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Light surface, brown UI (aligned with the LessWaste / Expirea iOS app)
+- Primary CTAs use dark brown (`#461E18`)
+- Typography (system, same as the app): **SF Rounded** for headlines / UI, **SF Display** for body text
+  (`ui-rounded` / `SF Pro Rounded` + `SF Pro Display` on Apple; system fallbacks elsewhere)
