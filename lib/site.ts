@@ -3,7 +3,7 @@ export const site = {
   domain: "https://expirea.martinmroc.design",
   supportEmail: "martin@mroc.sk",
   dataController: "Martin Mroc",
-  privacyLastUpdated: "July 2026",
+  privacyLastUpdated: "September 27, 2026",
   termsLastUpdated: "July 2026",
   tagline: "Scan food. Track expiry. Waste less.",
   description:

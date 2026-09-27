@@ -21,9 +21,11 @@ const sections = [
     ],
   },
   {
-    title: "No account required",
+    title: "Optional account",
     paragraphs: [
-      `You do not need to create an account to use ${site.name}. We do not operate a user login system, and we do not maintain a cloud profile of your pantry.`,
+      `You do not need an account to use ${site.name}. Sign in with Apple is optional.`,
+      "If you sign in, Apple sends a sign-in token to Supabase so we can keep an account and recognize you on this device. If you choose to share them, that account may include your name and email address. You can choose to share a random private-relay address instead of your personal email. We store that account information with Supabase.",
+      "Your pantry stays on your iPhone. Signing in does not upload your products, photos, or expiry dates.",
     ],
   },
   {
@@ -47,6 +49,7 @@ const sections = [
     paragraphs: [
       "Barcode numbers may be sent to Open Food Facts to look up publicly available product information (such as name, brand, or image). We do not upload your product photos or OCR text to Open Food Facts for this lookup.",
       "If you purchase or restore Expirea Pro, subscription status is handled by Apple and RevenueCat using an anonymous app identifier. RevenueCat does not receive your pantry contents or product photos.",
+      "If you sign in with Apple, the sign-in token and any name or email you choose to share are sent to Supabase so we can keep your account. If you hide your email, that address may be an Apple private-relay address. Supabase does not receive your pantry or product photos.",
       "Recipe content and recipe images are bundled with the app for offline use; browsing recipes does not download your personal product data to a third party.",
     ],
     links: [
@@ -57,6 +60,10 @@ const sections = [
       {
         label: "RevenueCat privacy",
         href: "https://www.revenuecat.com/privacy",
+      },
+      {
+        label: "Supabase privacy",
+        href: "https://supabase.com/privacy",
       },
     ],
   },
@@ -85,6 +92,7 @@ const sections = [
     title: "Your choices",
     paragraphs: [
       "You can delete individual products from your list at any time.",
+      "If you signed in with Apple, you can delete that Expirea account in the app under Settings → Your Account → Delete account. Deleting the account removes the Expirea account and the personal information stored with it, including your name, email address, and account identifier. It does not delete products stored on your iPhone, and it does not delete your Apple ID. We do not keep that account information after deletion, except where the law requires us to retain it.",
       "You can turn expiry and recipe notifications on or off in the app Settings.",
       "You can manage or cancel Expirea Pro in your Apple ID settings.",
       "Removing the app from your device deletes locally stored product data associated with the app.",
@@ -100,6 +108,7 @@ const sections = [
     title: "International users",
     paragraphs: [
       "Because product and preference data primarily remain on your device, transfers of your pantry contents to our servers do not occur as part of normal use. Limited data related to barcode lookups or subscription status may be processed by the third parties listed above according to their own policies and locations.",
+      "If you sign in, account information is processed by Supabase in the European Union.",
     ],
   },
   {
