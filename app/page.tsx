@@ -36,7 +36,7 @@ const reasons = [
   },
   {
     title: "Privacy-first",
-    body: "No account required. Product photos stay on your device. We don’t sell your data.",
+    body: "No account required. Your pantry stays on your iPhone unless you choose Household Sharing. We don’t sell your data.",
   },
 ] as const;
 
@@ -151,8 +151,8 @@ export default function HomePage() {
                 Why Expirea
               </h2>
               <p className="mt-4 max-w-lg text-brown-muted">
-                Built for busy kitchens that want less waste — without another
-                cloud account.
+                Built for busy kitchens that want less waste. An account is
+                optional. Household Sharing is optional too.
               </p>
             </Reveal>
 

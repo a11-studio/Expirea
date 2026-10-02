@@ -25,7 +25,8 @@ const sections = [
     paragraphs: [
       `You do not need an account to use ${site.name}. Sign in with Apple is optional.`,
       "If you sign in, Apple sends a sign-in token to Supabase so we can keep an account and recognize you on this device. If you choose to share them, that account may include your name and email address. You can choose to share a random private-relay address instead of your personal email. We store that account information with Supabase.",
-      "Your pantry stays on your iPhone. Signing in does not upload your products, photos, or expiry dates.",
+      "Your pantry stays on this iPhone unless you choose Household Sharing. Signing in alone does not upload your products, photos, or expiry dates.",
+      "If you use Household Sharing, the shared pantry is stored with Supabase in the European Union for the people in that household. That includes product names, expiry dates, barcodes, brands, quantity, storage and opened or closed details, and optimized product photos. Prices and Estimated Value Saved stay on this iPhone and are not uploaded.",
     ],
   },
   {
@@ -49,7 +50,7 @@ const sections = [
     paragraphs: [
       "Barcode numbers may be sent to Open Food Facts to look up publicly available product information (such as name, brand, or image). We do not upload your product photos or OCR text to Open Food Facts for this lookup.",
       "If you purchase or restore Expirea Pro, subscription status is handled by Apple and RevenueCat using an anonymous app identifier. RevenueCat does not receive your pantry contents or product photos.",
-      "If you sign in with Apple, the sign-in token and any name or email you choose to share are sent to Supabase so we can keep your account. If you hide your email, that address may be an Apple private-relay address. Supabase does not receive your pantry or product photos.",
+      "If you sign in with Apple, the sign-in token and any name or email you choose to share are sent to Supabase so we can keep your account. If you hide your email, that address may be an Apple private-relay address. Signing in alone does not send your pantry.",
       "Recipe content and recipe images are bundled with the app for offline use; browsing recipes does not download your personal product data to a third party.",
     ],
     links: [
@@ -73,7 +74,8 @@ const sections = [
       "We do not sell your personal data.",
       "We do not use your data for advertising, and we do not include third-party advertising or analytics tracking SDKs in the app.",
       "We do not require an account to use Expirea.",
-      "We do not upload your product photos for cloud storage or backup on our servers.",
+      "We do not upload your pantry or product photos unless you choose Household Sharing.",
+      "We do not upload prices or Estimated Value Saved.",
     ],
   },
   {
@@ -93,6 +95,7 @@ const sections = [
     paragraphs: [
       "You can delete individual products from your list at any time.",
       "If you signed in with Apple, you can delete that Expirea account in the app under Settings → Your Account → Delete account. Deleting the account removes the Expirea account and the personal information stored with it, including your name, email address, and account identifier. It does not delete products stored on your iPhone, and it does not delete your Apple ID. We do not keep that account information after deletion, except where the law requires us to retain it.",
+      "If you are the owner of a household, deleting your account turns Household Sharing off. Shared cloud pantry data may be kept for 7 days and then deleted. Products on this iPhone stay.",
       "You can turn expiry and recipe notifications on or off in the app Settings.",
       "You can manage or cancel Expirea Pro in your Apple ID settings.",
       "Removing the app from your device deletes locally stored product data associated with the app.",
@@ -107,7 +110,7 @@ const sections = [
   {
     title: "International users",
     paragraphs: [
-      "Because product and preference data primarily remain on your device, transfers of your pantry contents to our servers do not occur as part of normal use. Limited data related to barcode lookups or subscription status may be processed by the third parties listed above according to their own policies and locations.",
+      "If you do not use Household Sharing, your pantry stays on your device. If you do, the shared pantry fields and optimized photos described above are stored with Supabase in the European Union. Prices and Estimated Value Saved are not part of that upload. Limited data related to barcode lookups or subscription status may be processed by the third parties listed above according to their own policies and locations.",
       "If you sign in, account information is processed by Supabase in the European Union.",
     ],
   },
