@@ -47,6 +47,23 @@ export function SiteFooter() {
                 className="inline-block h-auto max-h-[48px] w-full max-w-[220px] border-0"
               />
             </a>
+            <a
+              href="https://www.outrank.co.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block opacity-90 transition-opacity hover:opacity-100"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://www.outrank.co.in/api/badge?theme=emerald&type=verified"
+                alt="Verified on Outrank"
+                width={208}
+                height={54}
+                loading="lazy"
+                decoding="async"
+                className="inline-block h-auto max-h-[54px] w-full max-w-[208px] border-0"
+              />
+            </a>
           </div>
         </div>
         <div className="flex flex-col gap-2 text-sm sm:items-end">
