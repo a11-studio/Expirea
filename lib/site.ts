@@ -7,12 +7,12 @@ export const site = {
   termsLastUpdated: "July 2026",
   tagline: "Scan food. Track expiry. Waste less.",
   description:
-    "Expirea helps you scan groceries, track expiry dates, get reminders, and cook from what’s already in your fridge — so less food goes to waste.",
+    "Scan groceries, track expiry dates, get reminders, and waste less — on your iPhone. Optional Household Sharing and Expirea Pro for recipes and sync.",
 } as const;
 
 export function appStoreUrl(): string {
   return (
     process.env.NEXT_PUBLIC_APP_STORE_URL?.trim() ||
-    "https://apps.apple.com/app/id6778392067"
+    "https://apps.apple.com/us/app/expirea/id6778392067"
   );
 }

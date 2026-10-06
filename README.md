@@ -20,13 +20,13 @@ Open [http://localhost:3000](http://localhost:3000).
 
 Default CTA points to:
 
-`https://apps.apple.com/app/id6778392067`
+`https://apps.apple.com/us/app/expirea/id6778392067`
 
 Override anytime with:
 
 ```bash
 # .env.local or Vercel env
-NEXT_PUBLIC_APP_STORE_URL=https://apps.apple.com/app/id6778392067
+NEXT_PUBLIC_APP_STORE_URL=https://apps.apple.com/us/app/expirea/id6778392067
 ```
 
 ## Deploy
@@ -37,5 +37,5 @@ Deploy the `website/` folder to Vercel and attach the domain `expirea.martinmroc
 
 - Light surface, brown UI (aligned with the LessWaste / Expirea iOS app)
 - Primary CTAs use dark brown (`#461E18`)
-- Typography (system, same as the app): **SF Rounded** for headlines / UI, **SF Display** for body text
-  (`ui-rounded` / `SF Pro Rounded` + `SF Pro Display` on Apple; system fallbacks elsewhere)
+- Typography (system on Apple; web fallbacks elsewhere): **SF Rounded** / **Nunito Sans** for headlines & UI, **SF Display** / **Inter** for body
+  (`next/font` loads Inter + Nunito Sans when SF is not available)

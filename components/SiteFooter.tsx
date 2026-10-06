@@ -12,6 +12,23 @@ export function SiteFooter() {
           <p className="mt-2 max-w-sm text-sm leading-relaxed text-brown-muted">
             Scan food, track expiry dates, and waste less — on your iPhone.
           </p>
+          <a
+            href="https://codehype.ai/product/expirea-food-expiry-tracker?utm_source=codehype_badge"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-block opacity-90 transition-opacity hover:opacity-100"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://codehype.ai/badges/expirea-food-expiry-tracker.svg?variant=find-us&v=20"
+              alt="Featured on CodeHype"
+              width={180}
+              height={65}
+              loading="lazy"
+              decoding="async"
+              className="inline-block h-auto max-h-[65px] w-full max-w-[180px] border-0"
+            />
+          </a>
         </div>
         <div className="flex flex-col gap-2 text-sm sm:items-end">
           <a

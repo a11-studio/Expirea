@@ -1,31 +1,21 @@
 import type { Metadata } from "next";
-import { site } from "@/lib/site";
+import { Inter, Nunito_Sans } from "next/font/google";
+import { rootMetadata } from "@/lib/metadata";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(site.domain),
-  title: {
-    default: `${site.name} — ${site.tagline}`,
-    template: `%s · ${site.name}`,
-  },
-  description: site.description,
-  openGraph: {
-    title: site.name,
-    description: site.description,
-    url: site.domain,
-    siteName: site.name,
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: site.name,
-    description: site.description,
-  },
-  alternates: {
-    canonical: "/",
-  },
-};
+const inter = Inter({
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+  variable: "--font-fallback-display",
+});
+
+const nunitoSans = Nunito_Sans({
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+  variable: "--font-fallback-rounded",
+});
+
+export const metadata: Metadata = rootMetadata;
 
 export default function RootLayout({
   children,
@@ -33,7 +23,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html
+      lang="en"
+      className={`h-full antialiased ${inter.variable} ${nunitoSans.variable}`}
+    >
       <body className="min-h-full flex flex-col bg-surface font-sans text-brown">
         {children}
       </body>

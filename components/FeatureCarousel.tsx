@@ -36,6 +36,16 @@ const slides = [
     title: "Never miss an expiry",
     alt: "Expirea expiry reminder notifications and settings",
   },
+  {
+    src: "/scan6-household.png",
+    title: "Shared household with Expirea Pro",
+    alt: "Expirea Pro — My Household screen with members and invite",
+  },
+  {
+    src: "/scan7-value-saved.png",
+    title: "Estimated value of saved products",
+    alt: "Expirea estimated value saved — total and product breakdown in your currency",
+  },
 ] as const;
 
 const LOOP_COPIES = 3;

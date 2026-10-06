@@ -2,15 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
-  description: `Privacy Policy for ${site.name} — how we handle your data.`,
-  alternates: {
-    canonical: "/privacy",
-  },
-};
+  description: `How ${site.name} handles data on iPhone: local pantry by default, optional Sign in with Apple, Household Sharing stored in the EU, and your privacy choices.`,
+  path: "/privacy",
+});
 
 const sections = [
   {

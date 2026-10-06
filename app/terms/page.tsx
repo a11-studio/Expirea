@@ -2,15 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms of Use",
-  description: `Terms of Use for ${site.name}, including Expirea Pro subscriptions.`,
-  alternates: {
-    canonical: "/terms",
-  },
-};
+  description: `Terms for the ${site.name} iPhone app and Expirea Pro subscriptions — Apple billing, household features, and acceptable use.`,
+  path: "/terms",
+});
 
 const sections = [
   {

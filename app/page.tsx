@@ -2,9 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { AppStoreButton } from "@/components/AppStoreButton";
 import { FeatureCarousel } from "@/components/FeatureCarousel";
+import { ReasonCheckIcon } from "@/components/ReasonCheckIcon";
 import { Reveal } from "@/components/Reveal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { homeJsonLd } from "@/lib/metadata";
 
 const steps = [
   {
@@ -35,6 +37,14 @@ const reasons = [
     body: "Expirea Pro suggests ideas from food already in your kitchen.",
   },
   {
+    title: "Shared Household",
+    body: "One shared overview for the whole household. Share your food with your loved ones and make sure everyone knows what you have at home.",
+  },
+  {
+    title: "Estimated Value Saved",
+    body: "Every food item you use counts. Expirea estimates the value of the food you’ve used instead of throwing it away and keeps track of it in your local currency.",
+  },
+  {
     title: "Privacy-first",
     body: "No account required. Your pantry stays on your iPhone unless you choose Household Sharing. We don’t sell your data.",
   },
@@ -43,6 +53,10 @@ const reasons = [
 export default function HomePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
+      />
       <div className="bg-food-atmosphere flex flex-1 flex-col">
         <SiteHeader />
 
@@ -160,9 +174,12 @@ export default function HomePage() {
               {reasons.map((reason, index) => (
                 <Reveal key={reason.title} delayMs={index * 60}>
                   <div className="grid gap-4 py-10 sm:grid-cols-[minmax(0,0.4fr)_minmax(0,0.6fr)] sm:gap-12 sm:py-12">
-                    <h3 className="text-lg font-semibold tracking-[-0.02em] text-brown">
-                      {reason.title}
-                    </h3>
+                    <div className="flex items-start gap-3">
+                      <ReasonCheckIcon className="mt-0.5" />
+                      <h3 className="text-lg font-semibold tracking-[-0.02em] text-brown">
+                        {reason.title}
+                      </h3>
+                    </div>
                     <p className="text-[15px] leading-relaxed text-brown-muted">
                       {reason.body}
                     </p>
