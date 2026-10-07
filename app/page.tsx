@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AppStoreButton } from "@/components/AppStoreButton";
+import { FeaturedBadges } from "@/components/FeaturedBadges";
 import { FeatureCarousel } from "@/components/FeatureCarousel";
 import { ReasonCheckIcon } from "@/components/ReasonCheckIcon";
 import { Reveal } from "@/components/Reveal";
@@ -186,6 +187,23 @@ export default function HomePage() {
                   </div>
                 </Reveal>
               ))}
+            </div>
+          </section>
+
+          <section className="bg-surface-white border-y border-brown/8">
+            <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+              <Reveal>
+                <h2 className="font-rounded text-3xl font-semibold tracking-[-0.03em] text-brown sm:text-4xl">
+                  Featured
+                </h2>
+                <p className="mt-4 max-w-lg text-brown-muted">
+                  Expirea has been highlighted by indie app directories and
+                  launch communities.
+                </p>
+              </Reveal>
+              <Reveal delayMs={80}>
+                <FeaturedBadges className="mt-12" />
+              </Reveal>
             </div>
           </section>
 
