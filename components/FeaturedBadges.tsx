@@ -1,4 +1,15 @@
-const badges = [
+type Badge = {
+  href: string;
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  maxWidth: number;
+  heightScale: number;
+  title?: string;
+};
+
+const badges: Badge[] = [
   {
     href:
       "https://codehype.ai/product/expirea-food-expiry-tracker?utm_source=codehype_badge",
@@ -49,7 +60,50 @@ const badges = [
     maxWidth: 200,
     heightScale: 1,
   },
-] as const;
+];
+
+function BadgeItem({ badge }: { badge: Badge }) {
+  return (
+    <a
+      href={badge.href}
+      title={badge.title}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex h-12 shrink-0 items-center justify-center px-7 opacity-90 transition-opacity hover:opacity-100 sm:h-14"
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={badge.src}
+        alt={badge.alt}
+        width={badge.width}
+        height={badge.height}
+        loading="lazy"
+        decoding="async"
+        className="max-h-full w-auto border-0 object-contain object-center"
+        style={{
+          maxWidth: badge.maxWidth,
+          height: `${badge.heightScale * 100}%`,
+        }}
+      />
+    </a>
+  );
+}
+
+function BadgeMarqueeStrip({ ariaHidden = false }: { ariaHidden?: boolean }) {
+  return (
+    <div
+      className="flex shrink-0 items-center"
+      aria-hidden={ariaHidden || undefined}
+    >
+      {badges.map((badge) => (
+        <BadgeItem
+          key={`${ariaHidden ? "dup-" : ""}${badge.href}`}
+          badge={badge}
+        />
+      ))}
+    </div>
+  );
+}
 
 type FeaturedBadgesProps = {
   className?: string;
@@ -57,38 +111,49 @@ type FeaturedBadgesProps = {
 
 export function FeaturedBadges({ className = "" }: FeaturedBadgesProps) {
   return (
-    <div
-      className={`grid w-full grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-5 lg:gap-x-6 ${className}`}
-    >
-      {badges.map((badge) => (
-        <div
-          key={badge.href}
-          className="flex min-h-12 items-center justify-center sm:min-h-14"
-        >
-          <a
-            href={badge.href}
-            title={"title" in badge ? badge.title : undefined}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex h-12 w-full max-w-full items-center justify-center opacity-90 transition-opacity hover:opacity-100 sm:h-14"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={badge.src}
-              alt={badge.alt}
-              width={badge.width}
-              height={badge.height}
-              loading="lazy"
-              decoding="async"
-              className="max-h-full w-auto max-w-full border-0 object-contain object-center"
-              style={{
-                maxWidth: badge.maxWidth,
-                height: `${badge.heightScale * 100}%`,
-              }}
-            />
-          </a>
+    <>
+      <div
+        className={`badge-marquee -mx-5 overflow-hidden sm:-mx-8 lg:hidden ${className}`}
+      >
+        <div className="badge-marquee-track flex w-max">
+          <BadgeMarqueeStrip />
+          <BadgeMarqueeStrip ariaHidden />
         </div>
-      ))}
-    </div>
+      </div>
+
+      <div
+        className={`hidden w-full grid-cols-5 gap-x-6 lg:grid ${className}`}
+      >
+        {badges.map((badge) => (
+          <div
+            key={badge.href}
+            className="flex min-h-14 items-center justify-center"
+          >
+            <a
+              href={badge.href}
+              title={badge.title}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-14 w-full max-w-full items-center justify-center opacity-90 transition-opacity hover:opacity-100"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={badge.src}
+                alt={badge.alt}
+                width={badge.width}
+                height={badge.height}
+                loading="lazy"
+                decoding="async"
+                className="max-h-full w-auto max-w-full border-0 object-contain object-center"
+                style={{
+                  maxWidth: badge.maxWidth,
+                  height: `${badge.heightScale * 100}%`,
+                }}
+              />
+            </a>
+          </div>
+        ))}
+      </div>
+    </>
   );
 }

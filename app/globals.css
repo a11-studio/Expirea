@@ -102,6 +102,41 @@ h4 {
   animation: float-soft 5.5s ease-in-out infinite;
 }
 
+@keyframes badge-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.badge-marquee {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+.badge-marquee-track {
+  animation: badge-marquee 48s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge-marquee {
+    mask-image: none;
+    overflow-x: auto;
+  }
+
+  .badge-marquee-track {
+    animation: none;
+  }
+}
+
 .reveal {
   opacity: 0;
   transform: translateY(22px);
