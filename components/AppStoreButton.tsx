@@ -20,7 +20,7 @@ export function AppStoreButton({
   );
 }
 
-function AppleIcon({ className }: { className?: string }) {
+export function AppleIcon({ className }: { className?: string }) {
   return (
     <svg
       className={className}
