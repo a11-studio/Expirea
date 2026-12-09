@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
+import { LegalPage } from "@/components/bento/sections/LegalPage";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
@@ -123,68 +121,16 @@ const sections = [
 
 export default function TermsPage() {
   return (
-    <>
-      <div className="flex flex-1 flex-col bg-surface">
-        <SiteHeader showCta={false} />
-
-        <main className="mx-auto w-full max-w-3xl flex-1 px-5 pb-28 pt-12 sm:px-8 sm:pb-36 sm:pt-16">
-          <p className="text-sm font-medium text-brown-muted">
-            <Link href="/" className="transition-colors hover:text-brown">
-              {site.name}
-            </Link>
-            <span className="mx-2 text-brown-soft">/</span>
-            Terms of Use
-          </p>
-
-          <h1 className="mt-8 font-rounded text-4xl font-semibold tracking-[-0.03em] text-brown sm:text-5xl">
-            Terms of Use
-          </h1>
-          <p className="mt-5 text-brown-muted">
-            Last updated {site.termsLastUpdated}
-          </p>
-          <p className="mt-8 text-[15px] leading-relaxed text-brown-dark">
-            These Terms cover your use of {site.name} and Expirea Pro
-            auto-renewable subscriptions sold through Apple In-App Purchase.
-          </p>
-
-          <div className="mt-16 space-y-14">
-            {sections.map((section) => (
-              <section key={section.title} id={slugify(section.title)}>
-                <h2 className="text-xl font-semibold tracking-[-0.02em] text-brown">
-                  {section.title}
-                </h2>
-                <div className="mt-3 space-y-3 text-[15px] leading-relaxed text-brown-muted">
-                  {section.paragraphs.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
-                </div>
-                {"links" in section && section.links ? (
-                  <ul className="mt-4 space-y-2">
-                    {section.links.map((link) => (
-                      <li key={link.href}>
-                        <Link
-                          href={link.href}
-                          className="text-sm font-medium text-brown underline-offset-4 hover:underline"
-                        >
-                          {link.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-              </section>
-            ))}
-          </div>
-        </main>
-      </div>
-      <SiteFooter />
-    </>
+    <LegalPage
+      title="Terms of Use"
+      updated={site.termsLastUpdated}
+      intro={
+        <>
+          These Terms cover your use of {site.name} and Expirea Pro
+          auto-renewable subscriptions sold through Apple In-App Purchase.
+        </>
+      }
+      sections={sections}
+    />
   );
-}
-
-function slugify(value: string) {
-  return value
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
 }

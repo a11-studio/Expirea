@@ -1,0 +1,848 @@
+/* Expirea's bento grid. Everything nests under .expirea-bento so nothing
+   else on the page can restyle it. The grid reflows with container queries;
+   each picture is its own Stage at 1:1, cropped by its tile. */
+.expirea-bento {
+  --pad: 28px;
+  --gap: 14px;
+  --tile: #ffffff;
+  --ink: #461e18;
+  --ink-2: #b09690;
+  --rule: rgba(70, 30, 24, 0.08);
+  --orange-1: #f6b15f;
+  --orange-2: #e8893a;
+  --green: #2fc46a;
+  container-type: inline-size;
+  -webkit-font-smoothing: antialiased;
+
+  & .xb-grid {
+    display: grid;
+    gap: var(--gap);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 540px 250px 270px 330px 290px 270px;
+    grid-template-areas: "hero" "stat" "notif" "recipe" "house" "privacy";
+  }
+
+  /* A tablet: the hero across the top, then pairs */
+  @container (min-width: 600px) {
+    & .xb-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: 580px 290px 330px 220px;
+      grid-template-areas: "hero hero" "stat notif" "recipe house" "privacy privacy";
+    }
+  }
+
+  /* The homepage: a 2 × 2 hero with two tiles beside it, then a strip */
+  @container (min-width: 900px) {
+    & .xb-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: 296px 296px 320px;
+      grid-template-areas: "hero hero stat" "hero hero notif" "recipe house privacy";
+    }
+  }
+
+  @container (max-width: 599px) {
+    & .xb-grid {
+      --pad: 22px;
+    }
+  }
+
+  /* ---- The tile: one frame for all six ---- */
+
+  & .xb-tile {
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+    background: var(--tile);
+    box-shadow: 0 1px 0 rgba(70, 30, 24, 0.04), 0 18px 40px -32px rgba(70, 30, 24, 0.35);
+  }
+
+  & .xb-tile--hero { grid-area: hero; background: #f3f0f0; }
+  & .xb-tile--stat { grid-area: stat; }
+  & .xb-tile--notif { grid-area: notif; background: var(--ink); }
+  & .xb-tile--recipe { grid-area: recipe; }
+  & .xb-tile--house { grid-area: house; }
+  & .xb-tile--privacy { grid-area: privacy; background: #f6e4e2; }
+
+  /* Run-in copy: the bold lead and its muted continuation at one size */
+  & .xb-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 380px;
+    margin: 0;
+    padding: 26px var(--pad) 0;
+    font-size: 18px;
+    line-height: 25px;
+    letter-spacing: -0.014em;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+
+  & .xb-copy b {
+    font-family: var(--font-sf-rounded);
+    font-weight: 650;
+    color: var(--ink);
+  }
+
+  & .xb-tile--hero .xb-copy { max-width: 440px; }
+  & .xb-tile--notif .xb-copy { color: rgba(255, 255, 255, 0.6); }
+  & .xb-tile--notif .xb-copy b { color: #fff; }
+
+  /* ---- Pictures: each a Stage, pinned inside its tile ---- */
+
+  & .xb-picture {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+  }
+
+  & .xb-picture--hero { top: 112px; }
+  & .xb-picture--notif { top: 104px; }
+  & .xb-picture--recipe { top: 112px; }
+  & .xb-picture--house { top: 112px; }
+
+  & .xb-stage .ss-stage {
+    overflow: hidden;
+    background: transparent;
+    --ss-font: var(--font-sf-rounded);
+  }
+
+  /* ---- Pantry (hero) ---- */
+
+  & .xb-phone {
+    position: absolute;
+    top: 0;
+  }
+
+  & .xb-app {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    font-family: var(--font-sf-rounded);
+    color: var(--ink);
+  }
+
+  & .xb-app-head {
+    padding: 34px 20px 0;
+  }
+
+  & .xb-app-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 34px;
+    line-height: 41px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  & .xb-app-filter {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(70, 30, 24, 0.08);
+  }
+
+  & .xb-app-tabs {
+    display: flex;
+    gap: 24px;
+    margin-top: 22px;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 17px;
+    line-height: 22px;
+    font-weight: 500;
+    color: #c8b0ac;
+  }
+
+  & .xb-app-tabs span {
+    flex: none;
+    padding-bottom: 12px;
+  }
+
+  & .xb-app-tabs span[data-active] {
+    color: var(--ink);
+    box-shadow: inset 0 -3px 0 var(--ink);
+  }
+
+  & .xb-app-body {
+    flex: 1;
+    padding: 22px 20px 0;
+    background: #fff;
+  }
+
+  & .xb-app-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 48px;
+    padding: 0 16px;
+    border-radius: 24px;
+    background: #f2f1f1;
+    font-size: 17px;
+    color: #8a8584;
+  }
+
+  & .xb-app-grid {
+    position: relative;
+    height: 500px;
+    margin-top: 22px;
+  }
+
+  & .xb-app-card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    width: 173px;
+    transition:
+      transform 0.75s cubic-bezier(0.25, 0.8, 0.25, 1),
+      opacity 0.45s ease;
+  }
+
+  & .xb-app-card[data-new] {
+    opacity: 0;
+    transform-origin: 50% 40%;
+    scale: 0.92;
+    transition:
+      opacity 0.45s ease 0.18s,
+      scale 0.7s cubic-bezier(0.2, 0.9, 0.25, 1.1) 0.18s;
+  }
+
+  & .xb-app-card[data-new][data-shown] {
+    opacity: 1;
+    scale: 1;
+  }
+
+  /* Leaving the list: no delay, a little quicker than arriving */
+  & .xb-app-card[data-new]:not([data-shown]) {
+    transition:
+      opacity 0.35s ease,
+      scale 0.45s ease;
+  }
+
+  /* "Used" mark on the image, set just before the card leaves */
+  & .xb-app-card {
+    --used: 0;
+  }
+
+  & .xb-app-card[data-used] {
+    --used: 1;
+  }
+
+  & .xb-app-used {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px 5px 7px;
+    border-radius: 999px;
+    background: var(--green);
+    color: #fff;
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 700;
+    box-shadow: 0 6px 14px -6px rgba(20, 90, 50, 0.5);
+    opacity: 0;
+    scale: 0.6;
+    transform-origin: 20% 50%;
+    transition:
+      opacity 0.2s ease,
+      scale 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.3);
+  }
+
+  & .xb-app-card[data-used] .xb-app-used {
+    opacity: 1;
+    scale: 1;
+  }
+
+  & .xb-app-card img {
+    display: block;
+    width: 173px;
+    height: 173px;
+    border-radius: 18px;
+    object-fit: cover;
+    filter: saturate(calc(1 - var(--used) * 0.6)) brightness(calc(1 - var(--used) * 0.08));
+    transition: filter 0.4s ease;
+  }
+
+  & .xb-app-name {
+    margin-top: 10px;
+    font-size: 18px;
+    line-height: 23px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  & .xb-app-date {
+    margin-top: 2px;
+    font-size: 16px;
+    line-height: 21px;
+    color: var(--ink-2);
+  }
+
+  /* The label the camera read: a satellite over the phone's edge */
+  & .xb-scan {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px 10px 10px;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px rgba(70, 30, 24, 0.05),
+      0 22px 40px -16px rgba(70, 30, 24, 0.32),
+      0 4px 10px -4px rgba(70, 30, 24, 0.12);
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+    transition:
+      opacity 0.4s ease,
+      transform 0.7s cubic-bezier(0.2, 0.9, 0.25, 1);
+  }
+
+  & .xb-scan[data-on] {
+    opacity: 1;
+    transform: none;
+  }
+
+  & .xb-scan-photo {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    overflow: hidden;
+    border-radius: 13px;
+  }
+
+  & .xb-scan-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  & .xb-scan-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  & .xb-scan-label {
+    font-size: 13px;
+    line-height: 17px;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+
+  & .xb-scan-date {
+    font-size: 19px;
+    line-height: 23px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+
+  & .xb-scan-check {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    margin-left: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    color: #fff;
+    scale: 0.4;
+    opacity: 0;
+    transition:
+      scale 0.3s ease,
+      opacity 0.2s ease;
+  }
+
+  /* The check pops once the date is read; on the way out it goes with the card */
+  & .xb-scan[data-on] .xb-scan-check {
+    scale: 1;
+    opacity: 1;
+    transition:
+      scale 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.3) 0.45s,
+      opacity 0.2s ease 0.45s;
+  }
+
+  /* ---- Saved (stat) ---- */
+
+  & .xb-stat {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    height: 100%;
+    padding: 26px var(--pad) 28px;
+  }
+
+  & .xb-stat-lead {
+    font-family: var(--font-sf-rounded);
+    font-size: 18px;
+    line-height: 25px;
+    font-weight: 650;
+    color: var(--ink);
+  }
+
+  & .xb-stat-number {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    margin-top: auto;
+    white-space: nowrap;
+    font-family: var(--font-sf-rounded);
+    font-size: 86px;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
+    color: var(--orange-2);
+  }
+
+  /* Gold: one gradient across the sign and the digits */
+  /* The digits roll inside their own clipped strips, which background-clip
+     can't reach, so the gold is laid over them instead: black glyphs under a
+     lighten blend take the gradient's color, the white tile stays white */
+  & .xb-stat-number { color: #000; }
+  & .xb-stat-number::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(113deg, #f3c284 24.42%, #c88036 93.31%);
+    mix-blend-mode: lighten;
+    pointer-events: none;
+  }
+
+  & .xb-stat-add {
+    position: absolute;
+    top: -34px;
+    right: 0;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #fdeedf;
+    font-size: 15px;
+    line-height: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--orange-2);
+    -webkit-text-fill-color: var(--orange-2);
+    animation: xb-add 2.4s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  }
+
+  & .xb-stat-sign {
+    margin-right: 8px;
+    font-size: 44px;
+    letter-spacing: 0;
+  }
+
+  & .xb-stat-label {
+    max-width: 260px;
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 21px;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+
+  /* ---- Reminders (the dark tile) ---- */
+
+  /* Newest on top; the stack runs down past the tile's foot under a fade */
+  & .xb-notifs {
+    position: absolute;
+    inset: 8px 0 0;
+    display: flex;
+    flex-direction: column;
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 64px), transparent calc(100% - 6px));
+  }
+
+  & .xb-notif {
+    margin: 0 16px;
+    background: rgba(255, 255, 255, 0.09);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+    backdrop-filter: none;
+    color: #fff;
+  }
+
+  & .xb-notifs .ss-collapse > .xb-notif,
+  & .xb-notifs .ss-collapse > * > .xb-notif {
+    margin-bottom: 8px;
+  }
+
+  & .xb-notif .ss-notification__icon {
+    border-radius: 10px;
+  }
+
+  & .xb-notif .ss-notification__time {
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  & .xb-notif .ss-notification__body {
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  & .xb-notif {
+    transition: opacity 0.6s ease;
+  }
+
+  & .xb-notif[data-old] {
+    opacity: 0.6;
+  }
+
+  /* ---- Recipes ---- */
+
+  & .xb-recipe {
+    position: absolute;
+    top: 6px;
+    right: var(--pad);
+    left: var(--pad);
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-sf-rounded);
+    transform: translateY(22px);
+    opacity: 0.001;
+    transition:
+      transform 0.9s cubic-bezier(0.2, 0.85, 0.25, 1),
+      opacity 0.5s ease;
+  }
+
+  /* in: the idea on show. out: the one before, lifting away. wait: below,
+     ready to rise in next */
+  & .xb-recipe[data-state="in"] {
+    transform: none;
+    opacity: 1;
+    transition-delay: 0.12s;
+  }
+
+  & .xb-recipe[data-state="out"] {
+    transform: translateY(-14px) scale(0.98);
+    opacity: 0;
+  }
+
+  & .xb-recipe img {
+    display: block;
+    width: 100%;
+    height: 132px;
+    border-radius: 18px;
+    object-fit: cover;
+  }
+
+  & .xb-recipe-title {
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 21px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  & .xb-recipe-meta {
+    margin-top: 3px;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--ink-2);
+  }
+
+  & .xb-recipe-meta b {
+    font-weight: 600;
+    color: #9a7d77;
+  }
+
+  /* ---- Household ---- */
+
+  & .xb-house {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 18px;
+    font-family: var(--font-sf-rounded);
+  }
+
+  & .xb-slots {
+    display: flex;
+    gap: 14px;
+  }
+
+  & .xb-member,
+  & .xb-slot {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+  }
+
+  & .xb-member {
+    background: radial-gradient(circle at 72% 12%, #f2921f 0%, #9b2a12 52%, #4b0d09 100%);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  & .xb-slot {
+    background: #e2d6d3;
+    color: var(--ink);
+  }
+
+  & .xb-slot-plus {
+    display: grid;
+    place-items: center;
+    transition: opacity 0.25s ease, scale 0.3s ease;
+  }
+
+  & .xb-slot[data-on] .xb-slot-plus {
+    opacity: 0;
+    scale: 0.6;
+  }
+
+  & .xb-member--new {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    scale: 0.5;
+    transition:
+      opacity 0.3s ease 0.1s,
+      scale 0.6s cubic-bezier(0.2, 0.9, 0.25, 1.25) 0.1s;
+  }
+
+  & .xb-slot[data-on] .xb-member--new {
+    opacity: 1;
+    scale: 1;
+  }
+
+  & .xb-slots-used {
+    margin-top: 18px;
+    font-size: 16px;
+    line-height: 21px;
+    font-weight: 600;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .xb-synced {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--ink-2);
+  }
+
+  & .xb-synced i {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+
+  & .xb-synced b {
+    font-weight: 650;
+    color: #9a7d77;
+  }
+
+  /* A new line rises in; the dot pings once when the change has synced */
+  & .xb-synced-text {
+    white-space: nowrap;
+    animation: xb-line-in 0.5s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  }
+
+  & .xb-synced i[data-ping] {
+    animation: xb-ping 1s ease-out 0.35s both;
+  }
+
+  /* The person acting: a ring around them, the food on their shoulder */
+  & .xb-member,
+  & .xb-slot {
+    transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.25, 1.2);
+  }
+
+  & .xb-member[data-active],
+  & .xb-slot[data-active] {
+    transform: translateY(-4px);
+  }
+
+  & .xb-member::after,
+  & .xb-slot::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border: 2px solid var(--orange-2);
+    border-radius: 50%;
+    opacity: 0;
+    scale: 0.9;
+    transition: opacity 0.3s ease, scale 0.4s ease;
+    pointer-events: none;
+  }
+
+  & .xb-member[data-active]::after,
+  & .xb-slot[data-active]::after {
+    opacity: 1;
+    scale: 1;
+  }
+
+  & .xb-slot .xb-member--new::after { display: none; }
+
+  & .xb-food {
+    position: absolute;
+    z-index: 2;
+    top: -12px;
+    right: -10px;
+    width: 30px;
+    height: 30px;
+    overflow: hidden;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 6px 12px -4px rgba(70, 30, 24, 0.4);
+    opacity: 0;
+    scale: 0.4;
+    translate: 0 6px;
+    transition:
+      opacity 0.25s ease,
+      scale 0.5s cubic-bezier(0.2, 0.9, 0.25, 1.35),
+      translate 0.5s cubic-bezier(0.2, 0.9, 0.25, 1);
+  }
+
+  & .xb-food[data-on] {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+    transition-delay: 0.1s;
+  }
+
+  & .xb-food img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ---- Privacy (statement) ---- */
+
+  & .xb-statement {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    box-sizing: border-box;
+    height: 100%;
+    padding: 26px var(--pad) 28px;
+  }
+
+  & .xb-statement-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ink);
+  }
+
+  /* Closed for a while, the shackle lifts and swings open, holds, then drops
+     back and the whole lock clicks: the body dips, the disc gives */
+  & .xb-statement-icon {
+    animation: xb-lock-disc 4.2s ease-in-out infinite;
+  }
+
+  & .xb-lock { overflow: visible; }
+
+  & .xb-lock-shackle {
+    transform-box: view-box;
+    transform-origin: 16px 11px;
+    animation: xb-lock-shackle 4.2s cubic-bezier(0.3, 0.7, 0.3, 1) infinite;
+  }
+
+  & .xb-lock-body {
+    transform-box: view-box;
+    transform-origin: 12px 21px;
+    animation: xb-lock-body 4.2s ease-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & .xb-statement-icon,
+    & .xb-lock-shackle,
+    & .xb-lock-body { animation: none; }
+  }
+
+  & .xb-statement p {
+    margin: auto 0 0;
+    font-family: var(--font-sf-rounded);
+    font-size: 27px;
+    line-height: 33px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: #c49691;
+    text-wrap: pretty;
+  }
+
+  & .xb-statement b {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  @container (min-width: 600px) and (max-width: 899px) {
+    & .xb-statement {
+      flex-direction: row;
+      align-items: flex-end;
+    }
+    & .xb-statement p {
+      max-width: 520px;
+    }
+  }
+}
+
+@keyframes xb-line-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes xb-ping {
+  0% { box-shadow: 0 0 0 0 rgba(47, 196, 106, 0.55); }
+  100% { box-shadow: 0 0 0 8px rgba(47, 196, 106, 0); }
+}
+
+@keyframes xb-lock-shackle {
+  0%, 34% { transform: none; }
+  42% { transform: translateY(-3.2px); }
+  50%, 70% { transform: translateY(-3.2px) rotate(22deg); }
+  78% { transform: translateY(-3.2px); }
+  83% { transform: translateY(0.5px); }
+  87%, 100% { transform: none; }
+}
+
+@keyframes xb-lock-body {
+  0%, 82% { transform: none; }
+  85% { transform: translateY(0.8px) scale(1.04, 0.95); }
+  90%, 100% { transform: none; }
+}
+
+@keyframes xb-lock-disc {
+  0%, 82% { transform: none; box-shadow: 0 0 0 0 rgba(232, 137, 58, 0); }
+  85% { transform: scale(0.94); box-shadow: 0 0 0 0 rgba(232, 137, 58, 0.35); }
+  92% { transform: none; }
+  100% { box-shadow: 0 0 0 12px rgba(232, 137, 58, 0); }
+}
+
+@keyframes xb-add {
+  0% { opacity: 0; transform: translateY(14px) scale(0.9); }
+  18% { opacity: 1; transform: none; }
+  70% { opacity: 1; transform: translateY(-4px); }
+  100% { opacity: 0; transform: translateY(-14px); }
+}
